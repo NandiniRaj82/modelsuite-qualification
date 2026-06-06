@@ -1,4 +1,5 @@
-﻿const Task = require('../models/Task');
+const Task = require('../models/Task');
+const Submission = require('../models/Submission');
 
 // @desc  Get all available (Open) tasks
 // @route GET /api/talent/tasks/available
@@ -57,4 +58,20 @@ const claimTask = async (req, res) => {
   }
 };
 
-module.exports = { getAvailableTasks, getMyTasks, claimTask };
+// @desc  Get submission history for the logged-in talent
+// @route GET /api/talent/submissions/history
+// @access Talent
+const getMySubmissions = async (req, res) => {
+  try {
+    const submissions = await Submission.find({ talentId: req.user._id })
+      .populate('taskId', 'title dueDate status')
+      .sort({ createdAt: -1 });
+
+    res.json(submissions);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+module.exports = { getAvailableTasks, getMyTasks, claimTask, getMySubmissions };
+

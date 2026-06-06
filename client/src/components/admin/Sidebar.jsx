@@ -101,9 +101,9 @@ const Sidebar = () => {
 
           <button
             onClick={() => { logout(); navigate('/login'); }}
-            title="Sign out"
-            className="logout-btn">
+            className="logout-btn-labeled">
             <IconLogout />
+            <span>Logout</span>
           </button>
         </div>
       </div>

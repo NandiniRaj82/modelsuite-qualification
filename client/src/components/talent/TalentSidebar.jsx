@@ -18,6 +18,14 @@ const IconTasks = () => (
   </svg>
 );
 
+const IconHistory = () => (
+  <svg className="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="10" cy="10" r="8"/>
+    <path d="M10 6v4l3 2"/>
+    <path d="M4.5 4.5L2 2M4.5 4.5V7M4.5 4.5H7"/>
+  </svg>
+);
+
 const IconLogout = () => (
   <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <path d="M13 10H3M13 10l-3-3M13 10l-3 3"/>
@@ -26,8 +34,9 @@ const IconLogout = () => (
 );
 
 const navItems = [
-  { label: 'My Dashboard', path: '/talent/dashboard', Icon: IconDashboard },
-  { label: 'My Tasks',     path: '/talent/tasks',     Icon: IconTasks     },
+  { label: 'My Dashboard',       path: '/talent/dashboard',    Icon: IconDashboard },
+  { label: 'My Tasks',           path: '/talent/tasks',        Icon: IconTasks     },
+  { label: 'Submission History', path: '/talent/submissions',  Icon: IconHistory   },
 ];
 
 const TalentSidebar = () => {
@@ -85,9 +94,9 @@ const TalentSidebar = () => {
 
           <button
             onClick={() => { logout(); navigate('/login'); }}
-            title="Sign out"
-            className="logout-btn">
+            className="logout-btn-labeled">
             <IconLogout />
+            <span>Logout</span>
           </button>
         </div>
       </div>
